@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>purple-io | oEmbed 미리보기</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236c47ff'/><text y='.9em' font-size='70' x='15'>🔗</text></svg>">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -204,6 +205,10 @@
         document.getElementById('urlInput').value = url;
     }
 
+    function escapeHtml(str) {
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
     async function fetchOembed() {
         const url = document.getElementById('urlInput').value.trim();
         if (!url) { alert('URL을 입력해주세요.'); return; }
@@ -252,7 +257,7 @@
 
                         <div class="section-label">oEmbed 원본 데이터</div>
                         <div class="json-section">
-                            <pre>${JSON.stringify(data, null, 2)}</pre>
+                            <pre>${escapeHtml(JSON.stringify(data, null, 2))}</pre>
                         </div>
                     </div>
                 </div>`;
