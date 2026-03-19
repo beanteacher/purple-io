@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>purple-io | oEmbed 미리보기</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f4f8;
+            color: #222;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 16px;
+        }
+        h1 {
+            font-size: 2rem;
+            color: #6c47ff;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            color: #888;
+            margin-bottom: 32px;
+            font-size: 0.95rem;
+        }
+        .form-box {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            padding: 28px 32px;
+            width: 100%;
+            max-width: 640px;
+        }
+        .input-row {
+            display: flex;
+            gap: 10px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input[type="text"]:focus { border-color: #6c47ff; }
+        button {
+            padding: 12px 22px;
+            background: #6c47ff;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+        button:hover { background: #5535d4; }
+        button:disabled { background: #aaa; cursor: not-allowed; }
+
+        .presets {
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .preset-btn {
+            padding: 4px 12px;
+            background: #f0ecff;
+            color: #6c47ff;
+            border: 1px solid #d4c9ff;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        .preset-btn:hover { background: #e0d5ff; }
+
+        #result {
+            margin-top: 28px;
+            width: 100%;
+            max-width: 640px;
+        }
+        .result-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        .result-header {
+            padding: 16px 24px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .provider-badge {
+            background: #6c47ff;
+            color: #fff;
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+        .result-title { font-weight: 600; font-size: 1rem; }
+        .result-author { color: #888; font-size: 0.85rem; }
+
+        .result-body { padding: 20px 24px; }
+
+        .section-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #aaa;
+            letter-spacing: 0.05em;
+            margin-bottom: 10px;
+        }
+        .thumbnail-preview {
+            margin-bottom: 20px;
+        }
+        .thumbnail-preview img {
+            width: 100%;
+            border-radius: 8px;
+            display: block;
+        }
+        .no-thumbnail {
+            background: #f4f4f8;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+
+        .embed-preview {
+            margin-bottom: 20px;
+        }
+        .embed-preview iframe {
+            width: 100%;
+            border-radius: 8px;
+            border: none;
+        }
+        .no-embed {
+            background: #f4f4f8;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+
+        .json-section {
+            background: #f8f8fc;
+            border-radius: 8px;
+            padding: 16px;
+            overflow-x: auto;
+        }
+        .json-section pre {
+            font-size: 0.82rem;
+            color: #444;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .error-card {
+            background: #fff5f5;
+            border: 1px solid #ffcdd2;
+            border-radius: 12px;
+            padding: 20px 24px;
+            color: #c62828;
+        }
+        .loading {
+            text-align: center;
+            color: #888;
+            padding: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>purple-io</h1>
+<p class="subtitle">URL을 입력하면 oEmbed 미리보기를 제공합니다</p>
+
+<div class="form-box">
+    <div class="input-row">
+        <input type="text" id="urlInput" placeholder="https://www.youtube.com/watch?v=..." />
+        <button id="fetchBtn" onclick="fetchOembed()">확인</button>
+    </div>
+    <div class="presets">
+        <span style="font-size:0.8rem;color:#aaa;align-self:center;">테스트:</span>
+        <button class="preset-btn" onclick="setUrl('https://www.youtube.com/watch?v=dBD54EZIrZo')">YouTube</button>
+        <button class="preset-btn" onclick="setUrl('https://vimeo.com/20097015')">Vimeo</button>
+        <button class="preset-btn" onclick="setUrl('https://twitter.com/hellopolicy/status/867177144815804416')">Twitter</button>
+        <button class="preset-btn" onclick="setUrl('https://www.instagram.com/p/BUawPlPF_Rx/')">Instagram (미지원)</button>
+    </div>
+</div>
+
+<div id="result"></div>
+
+<script>
+    function setUrl(url) {
+        document.getElementById('urlInput').value = url;
+    }
+
+    async function fetchOembed() {
+        const url = document.getElementById('urlInput').value.trim();
+        if (!url) { alert('URL을 입력해주세요.'); return; }
+
+        const resultEl = document.getElementById('result');
+        const btn = document.getElementById('fetchBtn');
+
+        btn.disabled = true;
+        resultEl.innerHTML = '<div class="loading">불러오는 중...</div>';
+
+        try {
+            const res = await fetch(`/api/oembed?url=${encodeURIComponent(url)}`);
+            const data = await res.json();
+
+            if (!res.ok) {
+                resultEl.innerHTML = `
+                    <div class="error-card">
+                        <strong>오류</strong><br>${data.error || '알 수 없는 오류'}
+                    </div>`;
+                return;
+            }
+
+            const thumbHtml = data.thumbnailUrl
+                ? `<img src="${data.thumbnailUrl}" alt="thumbnail">`
+                : `<div class="no-thumbnail">썸네일 없음</div>`;
+
+            const embedHtml = data.html
+                ? data.html
+                : `<div class="no-embed">임베드 HTML 없음</div>`;
+
+            resultEl.innerHTML = `
+                <div class="result-card">
+                    <div class="result-header">
+                        <span class="provider-badge">${data.providerName || 'Unknown'}</span>
+                        <div>
+                            <div class="result-title">${data.title || '(제목 없음)'}</div>
+                            <div class="result-author">${data.authorName || ''}</div>
+                        </div>
+                    </div>
+                    <div class="result-body">
+                        <div class="section-label">썸네일 미리보기</div>
+                        <div class="thumbnail-preview">${thumbHtml}</div>
+
+                        <div class="section-label">임베드 미리보기</div>
+                        <div class="embed-preview">${embedHtml}</div>
+
+                        <div class="section-label">oEmbed 원본 데이터</div>
+                        <div class="json-section">
+                            <pre>${JSON.stringify(data, null, 2)}</pre>
+                        </div>
+                    </div>
+                </div>`;
+        } catch (e) {
+            resultEl.innerHTML = `<div class="error-card"><strong>네트워크 오류</strong><br>${e.message}</div>`;
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    document.getElementById('urlInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') fetchOembed();
+    });
+</script>
+
+</body>
+</html>
