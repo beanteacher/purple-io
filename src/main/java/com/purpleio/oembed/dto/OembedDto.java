@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 public class OembedDto {
 
     /**
-     * oEmbed API 원시 응답 (JSON 역직렬화용)
+     * oEmbed API 원시 응답 (JSON 역직렬화 및 클라이언트 응답 겸용)
      * 각 제공자마다 필드가 다를 수 있으므로 unknown 필드 무시
      */
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -26,33 +26,4 @@ public class OembedDto {
             String url,
             String version
     ) {}
-
-    /**
-     * 클라이언트로 반환하는 응답 DTO
-     */
-    public record Response(
-            String type,
-            String title,
-            String authorName,
-            String providerName,
-            String thumbnailUrl,
-            String html,
-            Integer width,
-            Integer height,
-            String originalUrl
-    ) {
-        public static Response from(RawResponse raw, String originalUrl) {
-            return new Response(
-                    raw.type(),
-                    raw.title(),
-                    raw.authorName(),
-                    raw.providerName(),
-                    raw.thumbnailUrl(),
-                    raw.html(),
-                    raw.width(),
-                    raw.height(),
-                    originalUrl
-            );
-        }
-    }
 }

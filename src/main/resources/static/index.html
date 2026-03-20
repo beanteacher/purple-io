@@ -5,179 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>purple-io | oEmbed 미리보기</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236c47ff'/><text y='.9em' font-size='70' x='15'>🔗</text></svg>">
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background: #f4f4f8;
-            color: #222;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 40px 16px;
-        }
-        h1 {
-            font-size: 2rem;
-            color: #6c47ff;
-            margin-bottom: 8px;
-        }
-        .subtitle {
-            color: #888;
-            margin-bottom: 32px;
-            font-size: 0.95rem;
-        }
-        .form-box {
-            background: #fff;
-            border-radius: 12px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-            padding: 28px 32px;
-            width: 100%;
-            max-width: 640px;
-        }
-        .input-row {
-            display: flex;
-            gap: 10px;
-        }
-        input[type="text"] {
-            flex: 1;
-            padding: 12px 16px;
-            border: 1.5px solid #ddd;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-        input[type="text"]:focus { border-color: #6c47ff; }
-        button {
-            padding: 12px 22px;
-            background: #6c47ff;
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: background 0.2s;
-            white-space: nowrap;
-        }
-        button:hover { background: #5535d4; }
-        button:disabled { background: #aaa; cursor: not-allowed; }
-
-        .presets {
-            margin-top: 12px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-        .preset-btn {
-            padding: 4px 12px;
-            background: #f0ecff;
-            color: #6c47ff;
-            border: 1px solid #d4c9ff;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            cursor: pointer;
-        }
-        .preset-btn:hover { background: #e0d5ff; }
-
-        #result {
-            margin-top: 28px;
-            width: 100%;
-            max-width: 640px;
-        }
-        .result-card {
-            background: #fff;
-            border-radius: 12px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-            overflow: hidden;
-        }
-        .result-header {
-            padding: 16px 24px;
-            border-bottom: 1px solid #f0f0f0;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .provider-badge {
-            background: #6c47ff;
-            color: #fff;
-            font-size: 0.75rem;
-            padding: 3px 10px;
-            border-radius: 20px;
-        }
-        .result-title { font-weight: 600; font-size: 1rem; }
-        .result-author { color: #888; font-size: 0.85rem; }
-
-        .result-body { padding: 20px 24px; }
-
-        .section-label {
-            font-size: 0.78rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            color: #aaa;
-            letter-spacing: 0.05em;
-            margin-bottom: 10px;
-        }
-        .thumbnail-preview {
-            margin-bottom: 20px;
-        }
-        .thumbnail-preview img {
-            width: 100%;
-            border-radius: 8px;
-            display: block;
-        }
-        .no-thumbnail {
-            background: #f4f4f8;
-            border-radius: 8px;
-            padding: 20px;
-            text-align: center;
-            color: #bbb;
-            font-size: 0.9rem;
-        }
-
-        .embed-preview {
-            margin-bottom: 20px;
-        }
-        .embed-preview iframe {
-            width: 100%;
-            border-radius: 8px;
-            border: none;
-        }
-        .no-embed {
-            background: #f4f4f8;
-            border-radius: 8px;
-            padding: 20px;
-            text-align: center;
-            color: #bbb;
-            font-size: 0.9rem;
-        }
-
-        .json-section {
-            background: #f8f8fc;
-            border-radius: 8px;
-            padding: 16px;
-            overflow-x: auto;
-        }
-        .json-section pre {
-            font-size: 0.82rem;
-            color: #444;
-            white-space: pre-wrap;
-            word-break: break-all;
-        }
-
-        .error-card {
-            background: #fff5f5;
-            border: 1px solid #ffcdd2;
-            border-radius: 12px;
-            padding: 20px 24px;
-            color: #c62828;
-        }
-        .loading {
-            text-align: center;
-            color: #888;
-            padding: 30px;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -217,10 +45,27 @@
         const btn = document.getElementById('fetchBtn');
 
         btn.disabled = true;
-        resultEl.innerHTML = '<div class="loading">불러오는 중...</div>';
+        resultEl.innerHTML = `
+            <div class="skeleton-card">
+                <div class="skeleton-header">
+                    <div class="skeleton skeleton-badge"></div>
+                    <div>
+                        <div class="skeleton skeleton-title"></div>
+                        <div class="skeleton skeleton-author"></div>
+                    </div>
+                </div>
+                <div class="skeleton-body">
+                    <div class="skeleton skeleton-label"></div>
+                    <div class="skeleton skeleton-thumb"></div>
+                    <div class="skeleton skeleton-label"></div>
+                    <div class="skeleton skeleton-embed"></div>
+                    <div class="skeleton skeleton-label"></div>
+                    <div class="skeleton skeleton-json"></div>
+                </div>
+            </div>`;
 
         try {
-            const res = await fetch(`/api/oembed?url=${encodeURIComponent(url)}`);
+            const res = await fetch(`/api/v1/oembed?url=${encodeURIComponent(url)}`);
             const data = await res.json();
 
             if (!res.ok) {
@@ -231,8 +76,13 @@
                 return;
             }
 
-            const thumbHtml = data.thumbnailUrl
-                ? `<img src="${data.thumbnailUrl}" alt="thumbnail">`
+            if (!data) {
+                resultEl.innerHTML = `<div class="error-card">oEmbed 데이터를 가져올 수 없습니다.</div>`;
+                return;
+            }
+
+            const thumbHtml = data.thumbnail_url
+                ? `<img src="${data.thumbnail_url}" alt="thumbnail">`
                 : `<div class="no-thumbnail">썸네일 없음</div>`;
 
             const embedHtml = data.html
@@ -242,10 +92,10 @@
             resultEl.innerHTML = `
                 <div class="result-card">
                     <div class="result-header">
-                        <span class="provider-badge">${data.providerName || 'Unknown'}</span>
+                        <span class="provider-badge">${data.provider_name || 'Unknown'}</span>
                         <div>
                             <div class="result-title">${data.title || '(제목 없음)'}</div>
-                            <div class="result-author">${data.authorName || ''}</div>
+                            <div class="result-author">${data.author_name || ''}</div>
                         </div>
                     </div>
                     <div class="result-body">
